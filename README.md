@@ -62,9 +62,11 @@
 
 ### 后端（Flask API）
 
+最低要求 Python 3.10，建议使用 Python 3.12。
+
 ```bash
 cd server
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python scripts/seed_data.py  # 初始化数据库
 python app.py                # 启动服务 (http://localhost:5000)
 ```
