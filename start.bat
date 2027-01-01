@@ -12,9 +12,15 @@ echo.
 :: 检测 Python
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [错误] 未检测到 Python，请安装 Python 3.8+
+    echo [错误] 未检测到 Python，请安装 Python 3.10+
     pause
-    exit /b
+    exit /b 1
+)
+python -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>&1
+if errorlevel 1 (
+    echo [错误] Python 版本过低，请升级至 3.10 或更高版本
+    pause
+    exit /b 1
 )
 echo [OK] Python 已就绪
 
@@ -22,9 +28,11 @@ echo [OK] Python 已就绪
 echo.
 echo [1/3] 安装后端依赖...
 cd /d "%~dp0server"
-pip install -r requirements.txt -q
+python -m pip install -r requirements.txt -q
 if %errorlevel% neq 0 (
-    echo [警告] 依赖安装可能有误，继续执行...
+    echo [错误] 依赖安装失败，已停止启动
+    pause
+    exit /b 1
 )
 
 :: 初始化数据库
